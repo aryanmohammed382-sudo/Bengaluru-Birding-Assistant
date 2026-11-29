@@ -24,11 +24,11 @@
 <div class="card"><div class="row">
 <div class="field"><label for="habitat">Where did you see it?</label><select id="habitat"><option value="">Any habitat</option><option>Urban & gardens</option><option>Woodland</option><option>Grassland & scrub</option><option>Wetlands</option><option>Open country</option><option>Seasonal migrant</option></select></div>
 <div class="field"><label for="family">Bird family (if known)</label><select id="family"><option value="">Any family</option></select></div>
-<div class="field"><label for="colour">Main colour</label><select id="colour"><option value="">Not sure</option><option>Black / dark</option><option>White / pale</option><option>Brown / rufous</option><option>Green</option><option>Yellow</option><option>Blue</option><option>Grey</option><option>Red / orange</option></select></div>
+<div class="field"><label for="sizeRef">Approximate size — compared with a familiar bird</label><select id="sizeRef"><option value="">Any size / not sure</option><option value="sunbird">About the size of a sunbird (tiny, ~10–12 cm)</option><option value="sparrow">About the size of a sparrow (~14–16 cm)</option><option value="bulbul">About the size of a bulbul (~18–21 cm)</option><option value="myna">About the size of a myna (~23–25 cm)</option><option value="pigeon">About the size of a pigeon (~30–33 cm)</option><option value="crow">About the size of a crow (~40–43 cm)</option><option value="kite">About the size of a kite (~50–65 cm)</option><option value="eagle">About the size of a large eagle (~65–85 cm)</option></select><small class="muted">Choose the closest overall body size you remember. These are rough visual comparisons, not exact measurements.</small></div><div class="field"><label for="colour">Main colour</label><select id="colour"><option value="">Not sure</option><option>Black / dark</option><option>White / pale</option><option>Brown / rufous</option><option>Green</option><option>Yellow</option><option>Blue</option><option>Grey</option><option>Red / orange</option></select></div>
 <div class="field"><label for="feature">Distinctive feature</label><select id="feature"><option value="">Not sure</option><option>Long tail</option><option>Forked tail</option><option>Long legs</option><option>Long bill</option><option>Hooked bill</option><option>Crest</option><option>Eye-ring / eyebrow</option><option>White wing patch</option><option>Red patch</option><option>Perches on wires</option><option>Hovers in place</option><option>Swims / wades</option></select></div>
 <div class="field"><label for="searchBird">Name clue (optional)</label><input id="searchBird" placeholder="Search common or scientific name"></div>
 </div><div class="row" style="margin-top:12px"><button class="btn" id="identifyBtn">Find possible matches</button><button class="secondary" id="clearIdentify">Clear filters</button></div><div id="identifyResults" class="result" aria-live="polite"></div></div>
-<p class="status">The current checklist contains 222 course species. Colour and feature filters use broad name/family/habitat clues; they are a first-pass shortlist, not an AI visual identification.</p></section>
+<p class="status">The current checklist contains 222 course species. Size comparisons are approximate adult body-length guides; other clues also produce a first-pass shortlist, not an AI visual identification.</p></section>
 <section class="panel" id="images"><div class="hero"><h2>Bird Image Gallery</h2><p>Search for a bird to browse its photographs in the Macaulay Library. Choose a species from the Bengaluru checklist or type another bird name.</p></div><div class="card"><form id="imageSearchForm" class="row"><div class="field"><label for="imageSpecies">Bird name</label><input id="imageSpecies" list="imageSpeciesOptions" placeholder="e.g. Indian Paradise-Flycatcher" required autocomplete="off"><datalist id="imageSpeciesOptions"></datalist></div><button class="btn" type="submit">Search photographs</button></form><div class="row" style="margin-top:10px"><a class="btn secondary" id="openImageSearch" href="https://search.macaulaylibrary.org/catalog?searchField=species&mediaType=photo&view=gallery" target="_blank" rel="noopener">Open Macaulay Library ↗</a></div><p id="imageSearchStatus" class="status" aria-live="polite">Enter a bird name and select Search photographs. The gallery below will show the Macaulay Library search page when embedding is permitted.</p><iframe class="imageframe" id="imageFrame" src="about:blank" title="Macaulay Library bird photographs" loading="lazy" referrerpolicy="strict-origin-when-cross-origin"></iframe><p class="small muted">Photographs remain hosted by Macaulay Library and retain their contributor credits. If the archive blocks embedded viewing in your browser, use the Open Macaulay Library link above to view the same search directly.</p></div></section>
 <section class="panel" id="calls"><div class="hero"><h2>Bird Call Library</h2><p>Search species recordings in established public sound libraries. Recording availability and licences vary by contributor.</p></div><div class="card"><div class="field"><label for="callSpecies">Choose a bird</label><select id="callSpecies"></select></div><div class="row" style="margin-top:12px"><button class="btn" id="openCalls">Find recordings</button></div><div id="callLinks" class="result"></div><div class="notice">Recordings open on Xeno-canto or Macaulay Library. This website does not host audio files or guarantee that every species has a recording.</div></div></section>
 
@@ -47,6 +47,35 @@ document.querySelectorAll(".tabs button").forEach(b=>b.addEventListener("click",
 document.querySelectorAll("[data-go]").forEach(b=>b.addEventListener("click",()=>go(b.dataset.go)));
 const families=[...new Set(species.map(s=>s.family))].sort();
 families.forEach(f=>$("family").insertAdjacentHTML("beforeend",'<option>'+esc(f)+'</option>'));
+
+/* Approximate adult body-length bands in cm, used only as a visual shortlist. */
+function estimatedLength(s){
+ const n=s.common.toLowerCase(),f=s.family;
+ const exact={
+ "Purple-rumped Sunbird":11,"Purple Sunbird":10,"Loten's Sunbird":12,"Purple-rumped Sunbird":11,
+ "Red-vented Bulbul":20,"Red-whiskered Bulbul":20,"White-browed Bulbul":20,"Yellow-browed Bulbul":20,
+ "House Crow":42,"Large-billed Crow":46,"Common Myna":24,"Jungle Myna":23,"Rock Pigeon":32,
+ "Black Kite":58,"Brahminy Kite":52,"Black-winged Kite":35,"Shikra":30,"Bonelli's Eagle":65,
+ "Changeable Hawk-Eagle":65,"Black Eagle":75,"Crested Serpent-Eagle":65,"Short-toed Snake-Eagle":65,
+ "Indian Peafowl":100,"Spot-billed Pelican":130,"Great Egret":90,"Grey Heron":90,"Purple Heron":85
+ };
+ if(exact[s.common])return exact[s.common];
+ if(/sunbird|flowerpecker|tailorbird|prinia|warbler|white-eye|minivet|ashycrowned sparrow-lark/i.test(n))return 14;
+ if(/bulbul|barbet|bee-eater|flycatcher|robin|kingfisher|babbler|shrike|starling|myna|lark|pipit|stonechat|bushchat|thrush|nightjar/i.test(n))return 22;
+ if(/dove|pigeon|parakeet|cuckoo|malkoha|woodshrike|oriole|drongo|roller|owl|buttonquail|lapwing|courser|jacana|snipe|sandpiper|stint|plover|tern/i.test(n))return 30;
+ if(/kite|eagle|buzzard|osprey|falcon|hawk|heron|egret|bittern|ibis|spoonbill|stork|cormorant|darter|duck|goose|grebe|pelican|owl/i.test(n))return 58;
+ if(/peafowl|fowl|junglefowl|hornbill|frogmouth|curlew|godwit/i.test(n))return 65;
+ if(f==="Accipitridae"||f==="Falconidae"||f==="Pandionidae")return 55;
+ if(f==="Ardeidae"||f==="Threskiornithidae"||f==="Phalacrocoracidae"||f==="Anatidae")return 55;
+ if(f==="Nectariniidae"||f==="Cisticolidae"||f==="Stenostiridae")return 13;
+ if(f==="Pycnonotidae")return 20;
+ if(f==="Sturnidae"||f==="Corvidae")return 25;
+ if(f==="Columbidae")return 30;
+ return 22;
+}
+const sizeBands={sunbird:[8,13],sparrow:[12,17],bulbul:[17,22],myna:[21,27],pigeon:[27,36],crow:[36,48],kite:[45,68],eagle:[62,95]};
+function matchesSize(s,key){if(!key)return true;const len=estimatedLength(s),[lo,hi]=sizeBands[key];return len>=lo&&len<=hi;}
+
 function broadMatch(s,colour,feature){
  const text=(s.common+" "+s.scientific+" "+s.family).toLowerCase();
  const colourTerms={"Black / dark":["black","dark","drongo","crow","kite","owl","ibis"],"White / pale":["white","pale","egret","gull","tern","stork"],"Brown / rufous":["brown","rufous","prinia","babbler","dove","warbler"],"Green":["green","barbet","parakeet","bee-eater"],"Yellow":["yellow","oriole","sunbird","wagtail"],"Blue":["blue","kingfisher","roller"],"Grey":["grey","gray","ashy","wagtail"],"Red / orange":["red","orange","flame","minivet"]};
@@ -56,8 +85,8 @@ function broadMatch(s,colour,feature){
  return true;
 }
 function card(s){return '<div class="card bird"><strong>'+esc(s.common)+'</strong><span class="sci">'+esc(s.scientific)+'</span><div><span class="tag">'+esc(s.family)+'</span><span class="tag">'+esc(s.habitat)+'</span></div><a class="small" href="https://www.google.com/search?q='+encodeURIComponent(s.common+" "+s.scientific+" bird")+'" target="_blank" rel="noopener">Browse field photographs ↗</a></div>';}
-$("identifyBtn").onclick=()=>{const h=$("habitat").value,f=$("family").value,c=$("colour").value,x=$("feature").value,q=$("searchBird").value.trim().toLowerCase();const hits=species.filter(s=>(!h||s.habitat===h)&&(!f||s.family===f)&&broadMatch(s,c,x)&&(!q||(s.common+" "+s.scientific).toLowerCase().includes(q)));$("identifyResults").innerHTML='<p><strong>'+hits.length+' possible matches</strong> in the course checklist.</p><div class="cards">'+hits.slice(0,60).map(card).join("")+'</div>'+(hits.length>60?'<p class="status">Showing first 60. Add another clue to narrow the list.</p>':"")+(hits.length===0?'<p>No match in the selected checklist. Remove one clue or check a regional field guide.</p>':"");};
-$("clearIdentify").onclick=()=>{$("habitat").value=$("family").value=$("colour").value=$("feature").value=$("searchBird").value="";$("identifyResults").innerHTML="";};
+$("identifyBtn").onclick=()=>{const h=$("habitat").value,f=$("family").value,c=$("colour").value,x=$("feature").value,z=$("sizeRef").value,q=$("searchBird").value.trim().toLowerCase();const hits=species.filter(s=>(!h||s.habitat===h)&&(!f||s.family===f)&&matchesSize(s,z)&&broadMatch(s,c,x)&&(!q||(s.common+" "+s.scientific).toLowerCase().includes(q)));$("identifyResults").innerHTML='<p><strong>'+hits.length+' possible matches</strong> in the course checklist.</p><div class="cards">'+hits.slice(0,60).map(card).join("")+'</div>'+(hits.length>60?'<p class="status">Showing first 60. Add another clue to narrow the list.</p>':"")+(hits.length===0?'<p>No match in the selected checklist. Remove one clue or check a regional field guide.</p>':"");};
+$("clearIdentify").onclick=()=>{$("habitat").value=$("family").value=$("sizeRef").value=$("colour").value=$("feature").value=$("searchBird").value="";$("identifyResults").innerHTML="";};
 function fillSelect(id){const el=$(id);el.innerHTML='<option value="">Choose a bird…</option>'+species.map(s=>'<option value="'+s.id+'">'+esc(s.common)+'</option>').join("");}
 ["callSpecies"].forEach(fillSelect);
 
