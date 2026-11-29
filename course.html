@@ -1,0 +1,814 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Birds of Bengaluru — 222-Species Field Course</title>
+<style>
+:root{--bg:#f5f7f3;--card:#fff;--ink:#172019;--muted:#5f6b62;--accent:#236b45;--line:#dbe3dc}
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,Segoe UI,sans-serif;background:var(--bg);color:var(--ink)}
+header{background:#173d2a;color:#fff;padding:32px 5vw}header h1{margin:0 0 8px;font-size:clamp(28px,5vw,48px)}header p{margin:0;max-width:900px;opacity:.9}
+main{max-width:1250px;margin:auto;padding:24px 4vw}.controls{position:sticky;top:0;z-index:3;background:rgba(245,247,243,.96);padding:14px 0;border-bottom:1px solid var(--line);display:grid;grid-template-columns:2fr 1fr 1fr;gap:10px}
+input,select{padding:12px;border:1px solid #cbd5cd;border-radius:9px;background:white;font-size:15px}.count{color:var(--muted);margin:15px 0}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:18px}.card{background:var(--card);border:1px solid var(--line);border-radius:15px;overflow:hidden;box-shadow:0 2px 10px #0000000b}.photo{height:220px;background:#e7ece8;display:flex;align-items:center;justify-content:center}.photo img{width:100%;height:100%;object-fit:cover}.photo span{color:var(--muted);padding:20px;text-align:center}.body{padding:17px}.body h2{font-size:21px;margin:0 0 4px}.sci{font-style:italic;color:var(--muted);font-size:14px}.tag{display:inline-block;background:#e5f1e9;color:#215d3e;border-radius:999px;padding:4px 8px;font-size:12px;margin:9px 4px 9px 0}.fact{margin:8px 0;font-size:14px;line-height:1.45}.fact b{color:#31513f}.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}.actions a{color:#fff;background:#236b45;text-decoration:none;padding:9px 11px;border-radius:8px;font-size:13px}.actions a.secondary{background:#53665a}.sources{margin-top:30px;padding:18px;background:#fff;border:1px solid var(--line);border-radius:12px;color:var(--muted);line-height:1.6}
+@media(max-width:700px){.controls{grid-template-columns:1fr;position:static}.grid{grid-template-columns:1fr}}
+.coursebar{display:flex;justify-content:space-between;align-items:center;gap:12px;max-width:1100px;margin:0 auto 16px;color:var(--muted);font-weight:600}.nav{display:flex;gap:8px}.nav button,.mediabtn a{border:0;border-radius:9px;padding:11px 16px;background:#236b45;color:#fff;font:inherit;text-decoration:none;cursor:pointer}.nav button:disabled{opacity:.4;cursor:not-allowed}.slide{background:#fff;border:1px solid var(--line);border-radius:18px;box-shadow:0 5px 22px #0000000b;padding:clamp(20px,4vw,48px);max-width:1100px;margin:auto;min-height:450px}.intro{max-width:900px}.eyebrow{font-size:12px;letter-spacing:.12em;font-weight:800;color:#236b45}.slide h2{font-size:clamp(28px,4vw,42px);margin:12px 0}.subtitle{color:var(--muted);font-size:16px}.lead{font-size:20px;line-height:1.6;max-width:760px;margin:32px 0}.slide h3{margin:24px 0 8px}.slide li,.slide p{line-height:1.6}.birdlayout{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(280px,1fr);gap:30px;margin-top:22px}.photo{height:360px;background:#e7ece8;border-radius:12px;display:flex;align-items:center;justify-content:center;overflow:hidden}.photo img{width:100%;height:100%;object-fit:contain}.mediabtn{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}.mediabtn a{font-size:14px}.smallnote{font-size:12px;color:var(--muted);line-height:1.45}.tag{display:inline-block;background:#e5f1e9;color:#215d3e;border-radius:999px;padding:5px 9px;font-size:12px;margin:8px 0}@media(max-width:750px){.birdlayout{grid-template-columns:1fr}.photo{height:280px}.coursebar{align-items:flex-start;flex-direction:column}.slide{min-height:0}}</style>
+<style>
+.practiceNav{background:#7a4b16!important}.quizWrap{max-width:1100px;margin:28px auto 60px}.quizCard{background:#fff;border:1px solid var(--line);border-radius:18px;padding:clamp(20px,4vw,42px);box-shadow:0 5px 22px #0000000b}.quizMeta{display:flex;gap:8px;flex-wrap:wrap;color:var(--muted);font-size:13px}.quizType{background:#f2e8d9;color:#6c461d;border-radius:999px;padding:5px 9px;font-weight:700}.quizPrompt{font-size:22px;line-height:1.5;margin:18px 0}.quizVisual{min-height:220px;background:#eef2ee;border-radius:14px;display:flex;align-items:center;justify-content:center;overflow:hidden;margin:14px 0}.quizVisual img{max-width:100%;max-height:330px;object-fit:contain}.quizVisual svg{width:100%;height:240px}.choices{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:18px}.choice{padding:14px;text-align:left;border:1px solid #cbd5cd;border-radius:10px;background:#fff;cursor:pointer;font:inherit}.choice:hover{border-color:#236b45}.choice.correct{background:#e3f3e8;border-color:#236b45}.choice.wrong{background:#f8e8e5;border-color:#a84d3d}.explain{margin-top:18px;padding:15px;border-radius:10px;background:#f5f7f3;line-height:1.6}.quizActions{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}.quizActions button{border:0;border-radius:9px;padding:11px 16px;background:#236b45;color:#fff;font:inherit;cursor:pointer}.quizActions button.secondary{background:#53665a}.quizScore{font-size:28px;font-weight:800}.quizHidden{display:none}@media(max-width:700px){.choices{grid-template-columns:1fr}}
+</style><style>body.practiceStandalone{margin:0;background:#f4f6f3;overflow:auto}
+body.practiceStandalone>header,
+body.practiceStandalone>.coursebar,
+body.practiceStandalone>#lesson{display:none!important}
+body.practiceStandalone #prev,
+body.practiceStandalone #next{display:none!important}
+body.practiceStandalone>#practiceBtn{display:none!important}
+body.practiceStandalone>#practice{display:block!important;position:relative;width:100%;min-height:100vh;max-width:none;margin:0;padding:28px;box-sizing:border-box}
+body.practiceStandalone>#practice .quizCard{min-height:calc(100vh - 56px);box-sizing:border-box;border-radius:0;max-width:1400px;margin:0 auto}
+body.practiceStandalone>#practice .quizSections{position:sticky;top:0;z-index:5;background:#fff;padding:10px 0}
+.quizSections{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 18px}.sectionTab{border:1px solid #cbd5cd;border-radius:999px;padding:9px 13px;background:#fff;color:#31513f;cursor:pointer;font:inherit;font-size:13px}.sectionTab.active{background:#236b45;color:#fff;border-color:#236b45}.hintBox{margin:14px 0;padding:12px 14px;background:#f2f5f1;border-radius:10px;line-height:1.5}.hintBtn{border:1px solid #9eb0a2;border-radius:8px;background:#fff;padding:8px 11px;cursor:pointer;font:inherit}.hintBtn:disabled{opacity:.5}</style><style>.creatorBanner{margin:0;padding:18px 20px;background:#fffaf0;border:1px solid #c9dfd0;border-radius:24px;color:#244d68;box-shadow:0 1px 4px #00000006}.creatorBanner p{margin:0;font-size:15px;line-height:1.5}.creatorBanner strong{font-weight:750;color:#173d2a}.heroHeader{display:grid;grid-template-columns:minmax(0,1fr) minmax(360px,0.9fr);align-items:center;gap:clamp(28px,5vw,72px)}.heroCopy h1{margin:0 0 8px}.heroCopy p{margin:0;max-width:900px}.heroHeader .creatorBanner{max-width:520px;justify-self:end;width:100%}@media(max-width:850px){.heroHeader{grid-template-columns:1fr;gap:20px}.heroHeader .creatorBanner{justify-self:stretch;max-width:none}}@media(max-width:700px){.creatorBanner{border-radius:18px;padding:11px 13px}.creatorBanner p{font-size:14px;line-height:1.45}}</style></head>
+<body>
+<header><div class="heroHeader"><div class="heroCopy"><h1>Birds of Bengaluru</h1><p>A 222-species identification course focused on field marks, habitat, behaviour, comparison, photography and sound. Built for beginner-to-intermediate birders in Bengaluru and nearby habitats. The assessment now contains 2,500 generated practice questions with balanced species coverage and switchable sections.</p></div><section class="creatorBanner" aria-label="About the course creator"><p><strong>Hi, I'm Aryan Mohammed</strong> — an IGCSE Grade 10 student at Vidyashilp Academy and a passionate birdwatcher since childhood. I enjoy observing, identifying, and documenting birds, with a special interest in Bengaluru's rich birdlife. I hope this website inspires others to appreciate and protect the amazing birds around us.</p></section></div></header>
+<main>
+<section class="coursebar"><div id="progress">Welcome</div><div class="nav"><button id="prev">← Previous</button><button id="next">Next →</button><button id="practiceBtn" class="practiceNav">Practice Questions</button></div></section>
+<section id="lesson" class="lesson" aria-live="polite"></section><section id="practice" class="quizWrap quizHidden"><div class="quizCard" id="quizCard"></div></section>
+<script>
+const raw = `
+House Crow|Corvus splendens|Corvidae|Urban & gardens
+Common Myna|Acridotheres tristis|Sturnidae|Urban & gardens
+Rose-ringed Parakeet|Psittacula krameri|Psittaculidae|Urban & gardens
+Red-vented Bulbul|Pycnonotus cafer|Pycnonotidae|Urban & gardens
+White-cheeked Barbet|Psilopogon viridis|Megalaimidae|Woodland
+Asian Koel|Eudynamys scolopaceus|Cuculidae|Urban & gardens
+Oriental Magpie-Robin|Copsychus saularis|Muscicapidae|Urban & gardens
+Purple-rumped Sunbird|Leptocoma zeylonica|Nectariniidae|Urban & gardens
+Ashy Prinia|Prinia socialis|Cisticolidae|Grassland & scrub
+Indian Pond Heron|Ardeola grayii|Ardeidae|Wetlands
+White-throated Kingfisher|Halcyon smyrnensis|Alcedinidae|Wetlands
+Black Kite|Milvus migrans|Accipitridae|Urban & gardens
+Brahminy Kite|Haliastur indus|Accipitridae|Wetlands
+Greater Coucal|Centropus sinensis|Cuculidae|Grassland & scrub
+Indian Peafowl|Pavo cristatus|Phasianidae|Open country
+Spotted Dove|Spilopelia chinensis|Columbidae|Urban & gardens
+Indian Robin|Copsychus fulicatus|Muscicapidae|Open country
+Jungle Babbler|Argya striata|Leiothrichidae|Urban & gardens
+Large Grey Babbler|Argya malcolmi|Leiothrichidae|Open country
+Yellow-billed Babbler|Turdoides affinis|Leiothrichidae|Woodland
+Common Babbler|Argya caudata|Leiothrichidae|Grassland & scrub
+Yellow-eyed Babbler|Chrysomma sinense|Zosteropidae|Grassland & scrub
+Tawny-bellied Babbler|Dumetia hyperythra|Pellorneidae|Woodland
+Puff-throated Babbler|Pellorneum ruficeps|Pellorneidae|Woodland
+Indian Scimitar-Babbler|Pomatorhinus horsfieldii|Timaliidae|Woodland
+Brown-headed Barbet|Psilopogon zeylanicus|Megalaimidae|Woodland
+Coppersmith Barbet|Psilopogon haemacephalus|Megalaimidae|Urban & gardens
+Malabar Barbet|Psilopogon malabaricus|Megalaimidae|Woodland
+Asian Green Bee-eater|Merops orientalis|Meropidae|Open country
+Blue-tailed Bee-eater|Merops philippinus|Meropidae|Seasonal migrant
+Chestnut-headed Bee-eater|Merops leschenaulti|Meropidae|Woodland
+European Bee-eater|Merops apiaster|Meropidae|Seasonal migrant
+Blue-bearded Bee-eater|Nyctyornis athertoni|Meropidae|Woodland
+Cinnamon Bittern|Ixobrychus cinnamomeus|Ardeidae|Wetlands
+Yellow Bittern|Ixobrychus sinensis|Ardeidae|Wetlands
+Black Bittern|Ixobrychus flavicollis|Ardeidae|Wetlands
+Red-whiskered Bulbul|Pycnonotus jocosus|Pycnonotidae|Woodland
+White-browed Bulbul|Pycnonotus luteolus|Pycnonotidae|Grassland & scrub
+Yellow-browed Bulbul|Acritillas indica|Pycnonotidae|Woodland
+Yellow-throated Bulbul|Pycnonotus xantholaemus|Pycnonotidae|Woodland
+Flame-throated Bulbul|Rubigula gularis|Pycnonotidae|Woodland
+Grey-headed Bulbul|Brachypodius priocephalus|Pycnonotidae|Woodland
+Indian Cormorant|Nannopterum fuscicollis|Phalacrocoracidae|Wetlands
+Great Cormorant|Phalacrocorax carbo|Phalacrocoracidae|Wetlands
+Little Cormorant|Microcarbo niger|Phalacrocoracidae|Wetlands
+Oriental Darter|Anhinga melanogaster|Anhingidae|Wetlands
+Indian Cuckoo|Cuculus micropterus|Cuculidae|Woodland
+Common Hawk-Cuckoo|Hierococcyx varius|Cuculidae|Woodland
+Large Hawk-Cuckoo|Hierococcyx sparverioides|Cuculidae|Woodland
+Pied Cuckoo|Clamator jacobinus|Cuculidae|Seasonal migrant
+Banded Bay Cuckoo|Cacomantis sonneratii|Cuculidae|Woodland
+Grey-bellied Cuckoo|Cacomantis passerinus|Cuculidae|Woodland
+Chestnut-winged Cuckoo|Clamator coromandus|Cuculidae|Woodland
+Sirkeer Malkoha|Taccocua leschenaultii|Cuculidae|Grassland & scrub
+Blue-faced Malkoha|Phaenicophaeus viridirostris|Cuculidae|Woodland
+Lesser Coucal|Centropus bengalensis|Cuculidae|Grassland & scrub
+Asian Emerald Dove|Chalcophaps indica|Columbidae|Woodland
+Laughing Dove|Spilopelia senegalensis|Columbidae|Open country
+Eurasian Collared-Dove|Streptopelia decaocto|Columbidae|Urban & gardens
+Oriental Turtle-Dove|Streptopelia orientalis|Columbidae|Woodland
+Rock Pigeon|Columba livia|Columbidae|Urban & gardens
+Yellow-footed Green-Pigeon|Treron phoenicopterus|Columbidae|Woodland
+Orange-breasted Green-Pigeon|Treron bicinctus|Columbidae|Woodland
+Green Imperial-Pigeon|Ducula aenea|Columbidae|Woodland
+Mountain Imperial-Pigeon|Ducula badia|Columbidae|Woodland
+Malabar Imperial-Pigeon|Ducula cuprea|Columbidae|Woodland
+Nilgiri Wood-Pigeon|Columba elphinstonii|Columbidae|Woodland
+Red Collared-Dove|Streptopelia tranquebarica|Columbidae|Open country
+Northern Pintail|Anas acuta|Anatidae|Seasonal migrant
+Eurasian Wigeon|Mareca penelope|Anatidae|Seasonal migrant
+Northern Shoveler|Spatula clypeata|Anatidae|Seasonal migrant
+Bar-headed Goose|Anser indicus|Anatidae|Seasonal migrant
+Garganey|Spatula querquedula|Anatidae|Seasonal migrant
+Cotton Pygmy-Goose|Nettapus coromandelianus|Anatidae|Wetlands
+Little Grebe|Tachybaptus ruficollis|Podicipedidae|Wetlands
+Common Pochard|Aythya ferina|Anatidae|Seasonal migrant
+Common Teal|Anas crecca|Anatidae|Seasonal migrant
+Indian Spot-billed Duck|Anas poecilorhyncha|Anatidae|Wetlands
+Gadwall|Mareca strepera|Anatidae|Seasonal migrant
+Lesser Whistling-Duck|Dendrocygna javanica|Anatidae|Wetlands
+Spot-billed Pelican|Pelecanus philippensis|Pelecanidae|Wetlands
+Great Egret|Ardea alba|Ardeidae|Wetlands
+Intermediate Egret|Ardea intermedia|Ardeidae|Wetlands
+Little Egret|Egretta garzetta|Ardeidae|Wetlands
+Cattle Egret|Bubulcus ibis|Ardeidae|Open country
+Grey Heron|Ardea cinerea|Ardeidae|Wetlands
+Purple Heron|Ardea purpurea|Ardeidae|Wetlands
+Striated Heron|Butorides striata|Ardeidae|Wetlands
+Black-crowned Night Heron|Nycticorax nycticorax|Ardeidae|Wetlands
+Red-naped Ibis|Pseudibis papillosa|Threskiornithidae|Open country
+Black-headed Ibis|Threskiornis melanocephalus|Threskiornithidae|Wetlands
+Glossy Ibis|Plegadis falcinellus|Threskiornithidae|Wetlands
+Eurasian Spoonbill|Platalea leucorodia|Threskiornithidae|Wetlands
+Taiga Flycatcher|Ficedula albicilla|Muscicapidae|Seasonal migrant
+Red-breasted Flycatcher|Ficedula parva|Muscicapidae|Seasonal migrant
+Rusty-tailed Flycatcher|Ficedula ruficauda|Muscicapidae|Woodland
+Black-and-orange Flycatcher|Ficedula nigrorufa|Muscicapidae|Woodland
+Nilgiri Flycatcher|Eumyias albicaudatus|Muscicapidae|Woodland
+Grey-headed Canary-Flycatcher|Culicicapa ceylonensis|Stenostiridae|Woodland
+Verditer Flycatcher|Eumyias thalassinus|Muscicapidae|Seasonal migrant
+White-bellied Blue Flycatcher|Cyornis pallipes|Muscicapidae|Woodland
+Brown-breasted Flycatcher|Muscicapa muttui|Muscicapidae|Woodland
+Asian Brown Flycatcher|Muscicapa dauurica|Muscicapidae|Seasonal migrant
+Black-naped Monarch|Hypothymis azurea|Monarchidae|Woodland
+Spot-breasted Fantail|Rhipidura albogularis|Rhipiduridae|Woodland
+Tickell's Blue Flycatcher|Cyornis tickelliae|Muscicapidae|Woodland
+Indian Paradise-Flycatcher|Terpsiphone paradisi|Monarchidae|Woodland
+Common Kingfisher|Alcedo atthis|Alcedinidae|Wetlands
+Stork-billed Kingfisher|Pelargopsis capensis|Alcedinidae|Wetlands
+Pied Kingfisher|Ceryle rudis|Alcedinidae|Wetlands
+Black-capped Kingfisher|Todiramphus pileatus|Alcedinidae|Woodland
+Blue-eared Kingfisher|Alcedo meninting|Alcedinidae|Woodland
+Oriental Dwarf Kingfisher|Ceyx erithaca|Alcedinidae|Woodland
+Jerdon's Bushlark|Mirafra affinis|Alaudidae|Grassland & scrub
+Malabar Lark|Galerida malabarica|Alaudidae|Grassland & scrub
+Oriental Skylark|Alauda gulgula|Alaudidae|Grassland & scrub
+Indian Bushlark|Mirafra erythroptera|Alaudidae|Grassland & scrub
+Singing Bushlark|Mirafra cantillans|Alaudidae|Grassland & scrub
+Ashy-crowned Sparrow-Lark|Eremopterix griseus|Alaudidae|Open country
+Tawny Lark|Galerida deva|Alaudidae|Open country
+White-bellied Minivet|Pericrocotus erythropygius|Campephagidae|Woodland
+Brown-rumped Minivet|Pericrocotus cantonensis|Campephagidae|Seasonal migrant
+Ashy Minivet|Pericrocotus divaricatus|Campephagidae|Seasonal migrant
+Orange Minivet|Pericrocotus flammeus|Campephagidae|Woodland
+Small Minivet|Pericrocotus cinnamomeus|Campephagidae|Woodland
+Rosy Starling|Pastor roseus|Sturnidae|Seasonal migrant
+European Starling|Sturnus vulgaris|Sturnidae|Seasonal migrant
+Malabar Starling|Sturnia blythii|Sturnidae|Woodland
+Chestnut-tailed Starling|Sturnia malabarica|Sturnidae|Woodland
+Common Hill Myna|Gracula religiosa|Sturnidae|Woodland
+Jungle Myna|Acridotheres fuscus|Sturnidae|Open country
+Brahminy Starling|Sturnia pagodarum|Sturnidae|Open country
+Southern Hill Myna|Gracula indica|Sturnidae|Woodland
+Savanna Nightjar|Caprimulgus affinis|Caprimulgidae|Open country
+Jungle Nightjar|Caprimulgus indicus|Caprimulgidae|Woodland
+Jerdon's Nightjar|Caprimulgus atripennis|Caprimulgidae|Open country
+Indian Nightjar|Caprimulgus asiaticus|Caprimulgidae|Open country
+Sri Lanka Frogmouth|Batrachostomus moniliger|Podargidae|Woodland
+Black-hooded Oriole|Oriolus xanthornus|Oriolidae|Woodland
+Indian Golden Oriole|Oriolus kundoo|Oriolidae|Woodland
+Eurasian Golden Oriole|Oriolus oriolus|Oriolidae|Seasonal migrant
+Black-naped Oriole|Oriolus chinensis|Oriolidae|Woodland
+Indian Scops-Owl|Otus bakkamoena|Strigidae|Woodland
+Oriental Scops-Owl|Otus sunia|Strigidae|Woodland
+Mottled Wood-Owl|Strix ocellata|Strigidae|Woodland
+Asian Barn Owl|Tyto javanica|Tytonidae|Urban & gardens
+Jungle Owlet|Glaucidium radiatum|Strigidae|Woodland
+Spotted Owlet|Athene brama|Strigidae|Urban & gardens
+Brown Fish-Owl|Ketupa zeylonensis|Strigidae|Wetlands
+Brown Wood-Owl|Strix leptogrammica|Strigidae|Woodland
+Rock Eagle-Owl|Bubo bengalensis|Strigidae|Open country
+Spot-bellied Eagle-Owl|Ketupa nipalensis|Strigidae|Woodland
+Grey Junglefowl|Gallus sonneratii|Phasianidae|Woodland
+Red Spurfowl|Galloperdix spadicea|Phasianidae|Woodland
+Alexandrine Parakeet|Psittacula eupatria|Psittaculidae|Woodland
+Plum-headed Parakeet|Psittacula cyanocephala|Psittaculidae|Woodland
+Malabar Parakeet|Psittacula columboides|Psittaculidae|Woodland
+Vernal Hanging-Parrot|Loriculus vernalis|Psittaculidae|Woodland
+Tawny Pipit|Anthus campestris|Motacillidae|Seasonal migrant
+Olive-backed Pipit|Anthus hodgsoni|Motacillidae|Seasonal migrant
+Tree Pipit|Anthus trivialis|Motacillidae|Seasonal migrant
+Nilgiri Pipit|Anthus nilghiriensis|Motacillidae|Woodland
+Paddyfield Pipit|Anthus rufulus|Motacillidae|Open country
+Richard's Pipit|Anthus richardi|Motacillidae|Seasonal migrant
+Blyth's Pipit|Anthus godlewskii|Motacillidae|Seasonal migrant
+Blue Rock-Thrush|Monticola solitarius|Muscicapidae|Seasonal migrant
+Malabar Whistling-Thrush|Myophonus horsfieldii|Muscicapidae|Woodland
+Indian Blue Robin|Larvivora brunnea|Muscicapidae|Seasonal migrant
+Nilgiri Sholakili|Sholicola major|Muscicapidae|Woodland
+Common Stonechat|Saxicola torquatus|Muscicapidae|Seasonal migrant
+White-rumped Shama|Kittacincla malabarica|Muscicapidae|Woodland
+Pied Bushchat|Saxicola caprata|Muscicapidae|Open country
+Blue-capped Rock-Thrush|Monticola cinclorhyncha|Muscicapidae|Seasonal migrant
+Orange-headed Thrush|Geokichla citrina|Turdidae|Woodland
+Pied Thrush|Geokichla wardii|Turdidae|Seasonal migrant
+Indian Blackbird|Turdus simillimus|Turdidae|Woodland
+Indian Thick-knee|Burhinus indicus|Burhinidae|Open country
+Pin-tailed Snipe|Gallinago stenura|Scolopacidae|Seasonal migrant
+Common Snipe|Gallinago gallinago|Scolopacidae|Seasonal migrant
+Common Greenshank|Tringa nebularia|Scolopacidae|Seasonal migrant
+Wood Sandpiper|Tringa glareola|Scolopacidae|Seasonal migrant
+Green Sandpiper|Tringa ochropus|Scolopacidae|Seasonal migrant
+Little Stint|Calidris minuta|Scolopacidae|Seasonal migrant
+Temminck's Stint|Calidris temminckii|Scolopacidae|Seasonal migrant
+Little Ringed Plover|Charadrius dubius|Charadriidae|Seasonal migrant
+Black-winged Stilt|Himantopus himantopus|Recurvirostridae|Wetlands
+Pied Avocet|Recurvirostra avosetta|Recurvirostridae|Seasonal migrant
+Black-tailed Godwit|Limosa limosa|Scolopacidae|Seasonal migrant
+Bronze-winged Jacana|Metopidius indicus|Jacanidae|Wetlands
+Pheasant-tailed Jacana|Hydrophasianus chirurgus|Jacanidae|Wetlands
+Common Sandpiper|Actitis hypoleucos|Scolopacidae|Seasonal migrant
+Eurasian Curlew|Numenius arquata|Scolopacidae|Seasonal migrant
+Red-wattled Lapwing|Vanellus indicus|Charadriidae|Wetlands
+Yellow-wattled Lapwing|Vanellus malabaricus|Charadriidae|Open country
+River Tern|Sterna aurantia|Laridae|Wetlands
+Gull-billed Tern|Gelochelidon nilotica|Laridae|Seasonal migrant
+Whiskered Tern|Chlidonias hybrida|Laridae|Wetlands
+Caspian Tern|Hydroprogne caspia|Laridae|Seasonal migrant
+Indian Courser|Cursorius coromandelicus|Glareolidae|Open country
+Greater Painted-Snipe|Rostratula benghalensis|Rostratulidae|Wetlands
+Barred Buttonquail|Turnix suscitator|Turnicidae|Grassland & scrub
+Yellow-legged Buttonquail|Turnix tanki|Turnicidae|Seasonal migrant
+Small Pratincole|Glareola lactea|Glareolidae|Open country
+Bay-backed Shrike|Lanius vittatus|Laniidae|Open country
+Long-tailed Shrike|Lanius schach|Laniidae|Open country
+Great Grey Shrike|Lanius excubitor|Laniidae|Seasonal migrant
+Common Woodshrike|Tephrodornis pondicerianus|Tephrodornithidae|Woodland
+Malabar Woodshrike|Tephrodornis sylvicola|Tephrodornithidae|Woodland
+Large Woodshrike|Tephrodornis virgatus|Tephrodornithidae|Woodland
+Black-winged Kite|Elanus caeruleus|Accipitridae|Open country
+Shikra|Accipiter badius|Accipitridae|Urban & gardens
+Crested Serpent-Eagle|Spilornis cheela|Accipitridae|Woodland
+Oriental Honey-buzzard|Pernis ptilorhynchus|Accipitridae|Woodland
+White-eyed Buzzard|Butastur teesa|Accipitridae|Open country
+Peregrine Falcon|Falco peregrinus|Falconidae|Urban & gardens
+Eurasian Kestrel|Falco tinnunculus|Falconidae|Open country
+Osprey|Pandion haliaetus|Pandionidae|Seasonal migrant
+Bonelli's Eagle|Aquila fasciata|Accipitridae|Woodland
+Changeable Hawk-Eagle|Nisaetus cirrhatus|Accipitridae|Woodland
+Black Eagle|Ictinaetus malaiensis|Accipitridae|Woodland
+Crested Goshawk|Accipiter trivirgatus|Accipitridae|Woodland
+Short-toed Snake-Eagle|Circaetus gallicus|Accipitridae|Open country
+`.trim().split('\n').map((s,i)=>{const [common,scientific,family,habitat]=s.split('|');return {id:i+1,common,scientific,family,habitat}});
+
+const clues={
+"House Crow":"Grey neck contrasts with black head and body; very familiar urban corvid.",
+"Common Myna":"Chocolate-brown body, black head, yellow bare skin around eye and yellow bill/legs.",
+"Rose-ringed Parakeet":"Long pointed tail; adult male has a dark-and-rose neck ring, females lack the strong ring.",
+"Red-vented Bulbul":"Black crest, brown body and unmistakable red undertail vent.",
+"White-cheeked Barbet":"Green barbet with pale cheek patch; repeated tuk-tuk call is often easier than seeing it.",
+"Asian Koel":"Male glossy black with red eye; female brown and heavily spotted; loud rising koo-oo call.",
+"Oriental Magpie-Robin":"Black-and-white, cocked tail; males sing strongly from exposed perches.",
+"Purple-rumped Sunbird":"Tiny nectar feeder; male shows purple rump and strong yellow/blue-purple patterning.",
+"Ashy Prinia":"Small long-tailed warbler of grass and scrub; repeated calls and tail flicking are useful.",
+"Indian Pond Heron":"Brown cryptic bird at rest, but wings flash white in flight.",
+"White-throated Kingfisher":"Bright blue wings, chocolate head/body, white throat and huge red bill.",
+"Black Kite":"Long-fingered wings and forked tail; common soaring scavenger over the city.",
+"Brahminy Kite":"Chestnut body with brilliant white head and breast; usually associated with water or open country.",
+"Greater Coucal":"Large, slow, dark cuckoo with chestnut wings and long graduated tail; deep booming calls.",
+"Indian Peafowl":"Large blue male with spectacular train; female is brown and lacks the train.",
+"Spotted Dove":"Soft grey-pink dove with black-and-white spotted neck patch and spotted wings.",
+"Indian Robin":"Male black with white shoulder/undertail contrast; often tail cocked in dry open ground.",
+"Jungle Babbler":"Brown-grey, social and noisy; flocks move together through gardens and scrub.",
+"Large Grey Babbler":"Paler, longer-tailed babbler of dry open country; compare size and tail with Jungle Babbler.",
+"Yellow-billed Babbler":"Pale eye and yellow bill; strongly social southern babbler, often in scrub and woodland.",
+"Coppersmith Barbet":"Green with red/yellow facial and throat markings; rhythmic coppersmith-like call.",
+"Asian Green Bee-eater":"Slender green bee-eater with black eye mask, pointed wings and long central tail feathers.",
+"Common Kingfisher":"Small blue-and-orange kingfisher; compact bill and fast low flight along water.",
+"Stork-billed Kingfisher":"Huge red bill and orange head/body; much larger and heavier than Common Kingfisher.",
+"Pied Kingfisher":"Black-and-white, crest-headed kingfisher; often hovers over water before diving.",
+"Spotted Owlet":"Small owl with pale facial disk and many white spots; often active at dusk/day.",
+"Black-winged Kite":"Small pale raptor with black shoulder patches; hovers while hunting over grassland.",
+"Shikra":"Small accipiter with barred underparts and long tail; fast, direct woodland flight.",
+"Red-wattled Lapwing":"Black head/chest, white belly, brown wings and red facial wattle; loud alarm call.",
+"Black-winged Stilt":"Very long pink legs, slim black-and-white body; wades in shallow water.",
+"Bronze-winged Jacana":"Long toes for walking floating vegetation; bronze wings and dark body.",
+"Common Sandpiper":"Small wader with white shoulder wedge, bobbing rear and habit of feeding alone at water edges.",
+"Common Greenshank":"Large elegant wader with long slightly upturned bill and greenish legs.",
+"Yellow-wattled Lapwing":"Small dry-country lapwing with yellow facial wattles and yellow legs.",
+"Indian Thick-knee":"Large nocturnal-looking ground bird with huge eyes and thick knees; cryptic sandy plumage.",
+"Peregrine Falcon":"Powerful falcon with dark hood and moustache; very fast, pointed-wing hunter.",
+"Oriental Paradise-Flycatcher":"Long-tailed males; white or rufous morphs; graceful sallies from woodland.",
+"Indian Paradise-Flycatcher":"Long-tailed males; white or rufous morphs; graceful sallies from woodland.",
+"Common Hill Myna":"Glossy black myna with bright yellow/orange wattles; famous rich mimicry.",
+"White-rumped Shama":"Dark glossy songbird with white rump and long graduated tail; superb songster in dense vegetation."
+};
+
+function esc(s){return String(s).replace(/[&<>"']/g,x=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[x]));}
+const intro=[
+{title:"Welcome to Bengaluru’s birds",sub:"A visual field course • 222 species",body:"Learn to notice a few reliable clues at a time. You do not need to memorize technical terms or identify every bird instantly.",tips:["Look first; name it second.","Notice the whole shape before focusing on colour.","Use sound and habitat as supporting clues."]},
+{title:"A simple birdwatching routine",sub:"Pause • Observe • Compare",body:"Give a bird a few quiet moments. Watch how it moves, where it feeds, and which features remain visible as it turns.",tips:["Estimate size against a familiar bird.","Check bill shape, tail length and posture.","Avoid getting closer if the bird changes its behaviour."]},
+{title:"Start with shape and movement",sub:"Your quickest visual clues",body:"Silhouette often helps more than a fleeting colour. A long-legged wader, compact kingfisher and upright robin look different even at a distance.",tips:["Long legs often point toward waders.","A hovering bird over grass may be hunting.","Tail flicking, hopping and climbing can narrow the possibilities."]},
+{title:"Listen for patterns",sub:"Calls and songs",body:"You can learn a sound without knowing its technical name. Listen for rhythm, pitch, repetition and where the bird is calling from.",tips:["Compare several recordings, not just one.","Notice whether the sound is a short call or a longer song.","Use sound together with what you can see."]},
+{title:"Habitat is a clue, not a verdict",sub:"Gardens • scrub • woodland • wetlands",body:"Where a bird is found can make some identities more likely. Bengaluru’s parks, lakes, open scrub and wooded areas each host different communities.",tips:["Ask what the bird is doing in that habitat.","Remember that migrants and seasonal visitors change what you may see.","Confirm with appearance and sound; habitat alone is not proof."]},
+{title:"How to compare similar birds",sub:"Find one dependable difference",body:"When two birds look alike, compare them directly. Avoid trying to remember every detail at once.",tips:["Compare size and overall shape first.","Look for one clear mark: eyebrow, cheek, wing patch, bill or tail.","Then compare behaviour, habitat and calls."]}
+];
+const birds=raw;
+let slide=0;
+const total=intro.length+birds.length*2;
+function media(b){const q=encodeURIComponent(b.common+" "+b.scientific),audioQ=encodeURIComponent(b.common);return {photo:"https://commons.wikimedia.org/w/index.php?search="+q+"&title=Special:MediaSearch&type=image",audio:"https://www.xeno-canto.org/explore?query="+audioQ,ml:"https://search.macaulaylibrary.org/catalog?searchField=species&view=grid"};}
+function firstSlideAdvice(b){
+ const base=clues[b.common];
+ const family=b.family, h=b.habitat;
+ const micro={
+  "Urban & gardens":"Check mature trees, lawns, walls, balconies and garden edges rather than scanning the whole sky.",
+  "Woodland":"Look into shaded foliage, dense understory, tree trunks and woodland edges; small birds may stay hidden until they move.",
+  "Grassland & scrub":"Scan low scrub, grass stems, fence lines and bare patches; pause often because many birds stay low and rely on camouflage.",
+  "Wetlands":"Work the shallow edge first: reeds, muddy margins, floating vegetation, exposed banks and low overhanging branches.",
+  "Open country":"Scan short grass, bare ground, field margins, isolated bushes and exposed perches before checking distant trees.",
+  "Seasonal migrant":"Check open water, mud, wintering fields and sheltered vegetation; compare carefully because several similar migrants can occur together."
+ }[h]||"Watch the exact perch, feeding patch and vegetation around the bird rather than treating the whole habitat as one clue.";
+ const visual={
+  "Ardeidae":"Bill shape and colour, leg colour, neck length and the amount of white visible in flight.",
+  "Accipitridae":"Wing shape, tail shape, head projection and the strongest pale/dark pattern on the underparts.",
+  "Falconidae":"Pointed wings, dark hood or moustache pattern, tail shape and the speed and style of flight.",
+  "Muscicapidae":"Eyebrow, throat, wing bars, tail pattern and whether it sallies from one perch and returns to cover.",
+  "Sturnidae":"Head and body colour, eye skin, bill colour and wing pattern; check these before judging a distant myna or starling.",
+  "Alcedinidae":"Bill size and colour, head pattern, throat/underparts and the contrast between upperparts and belly.",
+  "Scolopacidae":"Leg colour, bill length, shoulder pattern, back streaking and whether it probes, pecks or bobs while feeding.",
+  "Charadriidae":"Face pattern, breast band, leg colour and any coloured wattle or forehead patch.",
+  "Anatidae":"Bill pattern, head shape, flank markings, size and whether the bird is dabbling, diving or grazing.",
+  "Strigidae":"Eye colour, facial disk, streaking, ear tufts if present and the exact roosting position.",
+  "Psittaculidae":"Tail length and shape, head colour, neck collar or cheek patch, and the flock's flight silhouette.",
+  "Columbidae":"Neck pattern, wing markings, tail pattern and overall body colour; check whether it feeds on the ground or in trees.",
+  "Alaudidae":"Crown, breast streaking, wing pattern and tail; note whether it runs, walks or sings from an exposed perch.",
+  "Motacillidae":"Eyebrow, streaking, back colour, tail length and the bird's walking or tail-bobbing style.",
+  "Pycnonotidae":"Crest shape, eyebrow or cheek pattern, throat colour and especially the colour of the undertail or vent.",
+  "Megalaimidae":"Face and throat patches, bill colour, body green, crown pattern and the repeated call that often gives the bird away.",
+  "Cuculidae":"Tail length, wing pattern and head/body colour; pay close attention to the call because cuckoos can be hard to see.",
+  "Monarchidae":"Head and throat pattern, wing contrast and tail length; watch for short sallies from foliage.",
+  "Rhipiduridae":"Tail spread and shape, contrasting throat/breast pattern and the way the bird fans its tail while moving through cover.",
+  "Oriolidae":"Bright body colour, eye stripe or head pattern, bill colour and the rounded wing shape when it moves between trees."
+ }[family]||("the face, bill, wings and tail together, then the bird's posture and movement");
+ const notice1=base||("Start with "+visual.toLowerCase());
+ const notice2=micro;
+ const notice3="Then watch its behaviour: "+(
+  family==="Alcedinidae"?"whether it waits on a low perch and plunges toward water":
+  family==="Muscicapidae"?"whether it launches from a perch to catch an insect and returns to cover":
+  family==="Scolopacidae"?"how it feeds at the water edge and whether its rear bobs":
+  family==="Accipitridae"?"whether it soars, hovers, glides or makes short bursts between trees":
+  family==="Ardeidae"?"whether it stalks slowly, freezes and then thrusts its bill":
+  family==="Sturnidae"?"whether it walks on open ground, probes lawns or feeds in fruiting trees":
+  family==="Psittaculidae"?"whether it climbs through foliage or travels in a noisy flock":
+  family==="Columbidae"?"whether it feeds on the ground, in fruiting trees or in a flock":
+  "where it sits, how it moves and what it is doing before deciding on the name"
+ );
+ const soundFromClue=base&&/call|song|sound|voice|whistl|koo|coppersmith|tuk-tuk|mimic/i.test(base);
+ const sound= soundFromClue
+  ? "Start with the clue already associated with this species: "+base.split(";")[0]+". Listen for its rhythm, pitch and repetition, then compare a second recording."
+  : (
+   family==="Cuculidae"?"Listen for the repeated, species-specific phrase before trying to see the bird; cuckoos often reveal themselves from concealed foliage.":
+   family==="Alcedinidae"?"Listen for a short, sharp call around the water edge and note whether it is given during a fast low flight or from a perch.":
+   family==="Muscicapidae"?"Listen for a short call or phrase from dense foliage, then scan the perch where the sound came from.":
+   family==="Strigidae"?"Listen at dusk or dawn for a short, repeated phrase from the same patch of trees; avoid relying on one distant note.":
+   family==="Psittaculidae"?"Listen for the flock's sharp flight calls before searching the canopy; use the call to locate the group, then confirm with tail and head pattern.":
+   family==="Pycnonotidae"?"Listen for a repeated, ringing or chatty phrase from foliage; use the voice to locate the bird before checking the crest and face.":
+   family==="Ardeidae"?"Listen for low croaks or calls around the wetland, but confirm with bill, leg colour and posture because several herons overlap in habitat.":
+   family==="Sturnidae"?"Listen for chatter, whistles or mimicry around feeding flocks, then confirm the bird visually because several mynas and starlings share noisy calls.":
+   "Listen for the species' repeated call or song from the exact habitat where you found it; compare rhythm, pitch and phrase length with another recording."
+  );
+ return {notice:[notice1,notice2,notice3],sound};
+}
+
+const hardPairs=[
+ ["Common Myna","Jungle Myna"],
+ ["Great Egret","Intermediate Egret"],
+ ["Little Egret","Cattle Egret"],
+ ["Black Kite","Brahminy Kite"],
+ ["Shikra","Black-winged Kite"],
+ ["Common Kingfisher","Stork-billed Kingfisher"],
+ ["Pied Kingfisher","Common Kingfisher"],
+ ["Jungle Babbler","Large Grey Babbler"],
+ ["Common Sandpiper","Green Sandpiper"],
+ ["Common Greenshank","Wood Sandpiper"],
+ ["Black-winged Stilt","Pied Avocet"],
+ ["Red-wattled Lapwing","Yellow-wattled Lapwing"],
+ ["Coppersmith Barbet","White-cheeked Barbet"],
+ ["Red-vented Bulbul","Red-whiskered Bulbul"],
+ ["Rose-ringed Parakeet","Alexandrine Parakeet"],
+ ["Asian Koel","Common Hawk-Cuckoo"],
+ ["Little Cormorant","Indian Cormorant"],
+ ["Great Cormorant","Little Cormorant"],
+ ["Indian Pond Heron","Cattle Egret"],
+ ["Spotted Owlet","Indian Scops-Owl"],
+ ["Pied Bushchat","Common Stonechat"],
+ ["White-rumped Shama","Oriental Magpie-Robin"],
+ ["Yellow-footed Green-Pigeon","Orange-breasted Green-Pigeon"],
+ ["Black Eagle","Crested Serpent-Eagle"]
+];
+
+function fieldAdvice(b){
+ const hard=hardPairs.find(p=>p.includes(b.common))?.filter(x=>x!==b.common)||[];
+ const base=clues[b.common];
+ const family=b.family, h=b.habitat;
+ const visual=base||({
+  "Ardeidae":"Look for the exact bill colour, leg colour, neck length and whether the bird looks compact or very tall; check the wings in flight for strong contrast.",
+  "Accipitridae":"Watch the wing shape, tail shape and head profile first; then look for the strongest pale/dark contrast on the underparts or wings.",
+  "Muscicapidae":"Focus on the face, throat, wing bars, tail pattern and the way the bird launches from a perch and returns.",
+  "Sturnidae":"Check the head colour, bill colour, eye skin and wing pattern; several mynas and starlings look similar at a distance.",
+  "Alcedinidae":"Look for bill size and colour, head pattern and the contrast between the upperparts and underparts before relying on the blue colour.",
+  "Scolopacidae":"Check leg colour, bill length and shape, back pattern and the amount of white at the shoulder; watch how it walks and feeds at the water edge.",
+  "Charadriidae":"Look carefully at the face pattern, breast band, leg colour and any wattle or forehead colour.",
+  "Anatidae":"Check the bill shape and pattern, head colour, flank pattern and size; compare the bird with other ducks on the same waterbody.",
+  "Strigidae":"Look for eye colour, facial pattern, ear tufts if present, streaking and the bird's preferred roosting position.",
+  "Psittaculidae":"Check tail length and shape, head colour and any neck collar; listen for the flight call while watching the flock.",
+  "Columbidae":"Look for the neck pattern, wing markings, tail pattern and overall body colour; note whether it walks, feeds on the ground or sits in fruiting trees.",
+  "Alaudidae":"Focus on the crown, breast streaking, wing pattern and tail; watch whether it walks, runs or sings from an exposed perch.",
+  "Motacillidae":"Check the streaking, eyebrow, back colour and tail length; watch the bird's walking or tail-bobbing style on open ground."
+ }[family]||("Start with the "+(h||"local")+" setting, then look closely at the face, bill, wings and tail. The most useful clue is the particular combination rather than one colour alone."));
+ const micro={
+  "Urban & gardens":"around lawns, paths, hedges and mature garden trees",
+  "Woodland":"inside shaded foliage, along woodland edges and in dense understory",
+  "Grassland & scrub":"low grass, scrub patches and the edges of open ground",
+  "Wetlands":"along shallow water, muddy margins, reeds or floating vegetation",
+  "Open country":"short grass, bare ground, field edges and scattered bushes",
+  "Seasonal migrant":"open water, fields, scrub and other suitable wintering habitat"
+ }[h]||"the vegetation and ground around it";
+ const feeding={
+  "Ardeidae":"Watch it stalk slowly through shallow water or wet grass; note whether it strikes prey with a straight bill thrust and whether it hunts alone or in loose groups.",
+  "Accipitridae":"Watch from a high perch or while soaring. Note whether it scans from above, hovers, stoops or makes a short burst through trees before identifying it.",
+  "Falconidae":"Watch for a powerful, direct flight and sudden acceleration. Perches on exposed structures can give a useful view of the head and pointed wings.",
+  "Muscicapidae":"Look for repeated perch-to-perch movements and short sallies after insects. Dense foliage can hide the bird, so listen first and scan the perch where the call came from.",
+  "Sturnidae":"Check lawns, fruiting trees and open ground for active feeding. Watch the bill and eye area while it walks or probes rather than judging it from a dark silhouette.",
+  "Alcedinidae":"Search quiet water edges, overhanging branches and low perches. A plunge or short dart toward water is a useful behaviour clue; bank-nesting species may also stay close to exposed soil.",
+  "Scolopacidae":"Search the shallow edge and mud rather than deep water. Note whether it probes, pecks, wades or bobs its rear while feeding.",
+  "Charadriidae":"Scan open muddy or grassy margins. Watch whether it runs, stops and pecks, and look for its facial pattern when it pauses.",
+  "Anatidae":"Scan open water and vegetation edges. Compare how much time it spends dabbling, diving or grazing, then check the bill and head pattern.",
+  "Strigidae":"Look into shaded trees, cavities and dense foliage during the day; at dusk, listen from the same area and watch for short hunting flights.",
+  "Psittaculidae":"Look high in flowering or fruiting trees and listen for the flock before searching. Tail length and the head/neck pattern are often easiest to judge when perched.",
+  "Columbidae":"Search fruiting trees, woodland edges and open ground depending on the species. Watch the feeding style and note whether the bird feeds alone, in pairs or in groups.",
+  "Alaudidae":"Scan open ground first, then exposed rocks, bushes and wires. Singing or display flights can reveal a bird that is otherwise difficult to spot.",
+  "Motacillidae":"Look along open ground and wet margins for a bird walking and feeding between pauses. Tail movement, posture and streaking can be more useful than a quick colour impression."
+ }[family]||("Watch it "+(h==="Wetlands"?"along the water edge":h==="Woodland"?"inside or along the edge of dense vegetation":"on the ground, low vegetation or exposed perches")+"; note exactly how it searches for food and where it chooses to perch.");
+ const nesting={
+  "Ardeidae":"For breeding behaviour, watch for repeated visits to trees, reedbeds or wetland vegetation; avoid disturbing colonies.",
+  "Accipitridae":"Breeding birds often return to a high, concealed nest site. Watch from a distance for repeated carrying of sticks or prey rather than approaching the nest.",
+  "Falconidae":"Look for repeated use of tall buildings, cliffs or other high structures while keeping well away from any nest or fledgling.",
+  "Muscicapidae":"Small insectivores often use dense vegetation, cavities or sheltered ledges. Repeated food-carrying trips are a better clue than trying to locate the nest itself.",
+  "Sturnidae":"Look for cavity or tree-associated breeding behaviour and repeated visits to the same hole or sheltered site, but do not approach the nest.",
+  "Alcedinidae":"Some species use cavities or banks near water. Repeated visits to the same bank or hole can reveal breeding activity from a safe distance.",
+  "Scolopacidae":"Migratory waders seen around Bengaluru are usually being observed away from their breeding grounds; focus on identification and wintering behaviour rather than searching for nests.",
+  "Charadriidae":"Open-ground breeding behaviour can include repeated alarm calls or distraction displays. Keep well back from any suspected nesting area.",
+  "Anatidae":"Watch pairs and family groups on quiet water; repeated use of sheltered vegetation may indicate breeding activity, but never approach a nest.",
+  "Strigidae":"Owls often use cavities, old nests or sheltered tree sites. Watch from a distance and avoid shining lights into a suspected nest.",
+  "Psittaculidae":"Tree cavities can be important breeding sites. Repeated visits to the same hole are a useful clue; observe from the opposite side of the area.",
+  "Columbidae":"Look for repeated visits to a sheltered tree, ledge or dense vegetation. Breeding adults can be surprisingly inconspicuous, so avoid approaching the site.",
+  "Alaudidae":"Open-ground breeding birds may rely on camouflage. Watch adults carrying food and note the direction they take rather than searching directly for a nest.",
+  "Motacillidae":"Watch for repeated food-carrying trips into low vegetation or a hidden ground site, especially during the breeding season."
+ }[family]||"For nesting, watch for repeated visits to one sheltered area or food-carrying adults rather than searching for the nest. Keep a respectful distance.";
+ const compare=[];
+ if(base)compare.push("Use this species' strongest field mark first: "+base);
+ else compare.push("Do not stop at the overall colour. Compare the face, bill, wing pattern and tail together.");
+ if(hard.length)compare.push("The closest course comparison is "+hard.join(" / ")+". Compare the specific field mark above before using habitat as a tie-breaker.");
+ else compare.push("If the view is brief, confirm the identification with the bird's call, movement and exact habitat rather than one vague resemblance.");
+ compare.push("In poor light, prioritise silhouette, contrast and behaviour; return to colour details when the bird moves into better light.");
+ return {recognize:visual,behaviour:feeding+" "+nesting,compare};
+}
+
+function current(){
+ if(slide<intro.length)return {kind:"intro",data:intro[slide]};
+ const birdOffset=slide-intro.length;
+ const n=Math.floor(birdOffset/2);
+ const part=birdOffset%2;
+ return {kind:"bird",data:birds[n],part};
+}
+function goToSlide(nextSlide){
+ const scrollY=window.scrollY;
+ slide=Math.max(0,Math.min(total-1,nextSlide));
+ render();
+ requestAnimationFrame(()=>window.scrollTo({top:scrollY,left:0,behavior:"auto"}));
+}
+function render(){
+ const s=current(), el=document.querySelector("#lesson");
+ if(s.kind==="intro"){
+  document.querySelector("#progress").textContent="Introduction "+(slide+1)+" of "+intro.length;
+ }else{
+  document.querySelector("#progress").textContent="Bird "+s.data.id+" of "+birds.length+" • Slide "+(s.part+1)+" of 2";
+ }
+ document.querySelector("#prev").disabled=slide===0;
+ document.querySelector("#next").textContent=slide===total-1?"Course complete":"Next →";
+ if(s.kind==="intro"){const d=s.data;el.innerHTML='<div class="slide intro"><div class="eyebrow">FIELD SKILLS</div><h2>'+esc(d.title)+'</h2><p class="subtitle">'+esc(d.sub)+'</p><p class="lead">'+esc(d.body)+'</p><h3>Remember</h3><ul>'+d.tips.map(t=>'<li>'+esc(t)+'</li>').join("")+'</ul></div>';return;}
+ const b=s.data, links=media(b), clue=clues[b.common]||"Begin with its overall shape, main colours, bill and tail. Watch how it moves and where it feeds; compare a few regional examples before deciding.";
+ const first=s.part===0;
+ el.innerHTML='<div class="slide birdslide"><div class="eyebrow">BIRD '+b.id+' OF '+birds.length+' • SLIDE '+(s.part+1)+' OF 2</div><div class="birdlayout"><div class="visual"><div class="photo" id="photo"><span>Finding a photograph…</span></div><div class="mediabtn"><a target="_blank" rel="noopener" href="'+links.photo+'">More photos</a><a target="_blank" rel="noopener" href="'+links.audio+'">Listen to recordings</a></div><p class="smallnote">Media opens from Wikimedia Commons / Xeno-canto. Check the recording or photo page for the exact species, location and licence.</p></div><div class="lessontext"><h2>'+esc(b.common)+'</h2><p class="subtitle"><i>'+esc(b.scientific)+'</i> · '+esc(b.family)+'</p><span class="tag">'+esc(b.habitat)+'</span>'+(first?'<h3>Meet the bird</h3><p>'+esc(clue)+'</p><h3>What to notice</h3><ul>'+firstSlideAdvice(b).notice.map(x=>'<li>'+esc(x)+'</li>').join('')+'</ul><h3>Sound</h3><p>'+esc(firstSlideAdvice(b).sound)+'</p>':'<h3>Recognize it in the field</h3><p>'+esc(fieldAdvice(b).recognize)+'</p><h3>Food, behaviour and nesting</h3><p>'+esc(fieldAdvice(b).behaviour)+'</p><h3>How to tell it apart</h3><ul>'+fieldAdvice(b).compare.map(x=>'<li>'+esc(x)+'</li>').join('')+'</ul>')+'</div></div></div>';
+ loadPhoto(b);
+ warmPhotoCacheForSlide(slide);
+}
+const PHOTO_CACHE_KEY="bengaluruBirdPhotoCacheV2";
+function readPhotoCache(){
+ try{return JSON.parse(localStorage.getItem(PHOTO_CACHE_KEY)||"{}");}catch(e){return {};}
+}
+function savePhotoCache(cache){
+ try{localStorage.setItem(PHOTO_CACHE_KEY,JSON.stringify(cache));}catch(e){}
+}
+function preloadImage(url){
+ if(!url)return;
+ const im=new Image();
+ im.decoding="async";
+ im.src=url;
+}
+async function resolvePhotoUrl(b){
+ const cache=readPhotoCache();
+ if(cache[b.scientific])return cache[b.scientific];
+ try{
+  const wp="https://en.wikipedia.org/api/rest_v1/page/summary/"+encodeURIComponent(b.scientific);
+  const j=await fetch(wp).then(r=>r.ok?r.json():null);
+  // Prefer Wikipedia's thumbnail so the browser downloads a much smaller image.
+  const img=j?.thumbnail?.source||j?.originalimage?.source;
+  if(img){
+   cache[b.scientific]=img;
+   savePhotoCache(cache);
+   preloadImage(img);
+   return img;
+  }
+ }catch(e){}
+ return null;
+}
+function warmPhotoCacheForSlide(slideNumber){
+ const birdStart=intro.length;
+ const birdIndex=Math.floor(Math.max(0,slideNumber-birdStart)/2);
+ const targets=[];
+ for(let n=birdIndex;n<Math.min(birds.length,birdIndex+5);n++)targets.push(birds[n]);
+ targets.forEach(b=>resolvePhotoUrl(b));
+}
+async function loadPhoto(b){
+ const holder=document.querySelector("#photo");if(!holder)return;
+ const cached=readPhotoCache()[b.scientific];
+ if(cached){
+  const im=document.createElement("img");
+  im.alt=b.common+" ("+b.scientific+")";
+  im.loading="eager";
+  im.decoding="async";
+  im.src=cached;
+  im.onerror=()=>{
+   const cache=readPhotoCache();
+   delete cache[b.scientific];
+   savePhotoCache(cache);
+   commonsPhoto(b,holder);
+  };
+  holder.innerHTML="";holder.appendChild(im);
+  return;
+ }
+ try{
+  const img=await resolvePhotoUrl(b);
+  if(img&&document.querySelector("#photo")===holder){
+   const im=document.createElement("img");
+   im.alt=b.common+" ("+b.scientific+")";
+   im.loading="eager";
+   im.decoding="async";
+   im.src=img;
+   im.onerror=()=>commonsPhoto(b,holder);
+   holder.innerHTML="";holder.appendChild(im);
+   return;
+  }
+  commonsPhoto(b,holder);
+ }catch(e){commonsPhoto(b,holder);}
+}
+async function commonsPhoto(b,holder){
+ try{
+  const cache=readPhotoCache();
+  if(cache[b.scientific]){
+   preloadImage(cache[b.scientific]);
+   return;
+  }
+  const q=encodeURIComponent('"'+b.scientific+'"');
+  const url="https://commons.wikimedia.org/w/api.php?action=query&generator=search&gsrsearch="+q+"&gsrnamespace=6&gsrlimit=20&prop=imageinfo&iiprop=url|extmetadata&iiurlwidth=900&format=json&origin=*";
+  const j=await fetch(url).then(r=>r.json());
+  const pages=Object.values(j.query?.pages||{});
+  const good=pages.filter(x=>{const t=(x.title||"").toLowerCase();return t.includes(b.scientific.toLowerCase())||t.includes(b.common.toLowerCase());}).find(x=>x.imageinfo?.[0]?.thumburl||x.imageinfo?.[0]?.url);
+  const img=good?.imageinfo?.[0]?.thumburl||good?.imageinfo?.[0]?.url;
+  if(img){
+   cache[b.scientific]=img;savePhotoCache(cache);preloadImage(img);
+   if(document.querySelector("#photo")===holder){
+    const im=document.createElement("img");im.alt=b.common+" ("+b.scientific+")";im.loading="eager";im.decoding="async";im.src=img;holder.innerHTML="";holder.appendChild(im);
+   }
+  }else holder.innerHTML="<span>No verified taxon image found. Use More photos to browse.</span>";
+ }catch(e){holder.innerHTML="<span>Image could not load. Use More photos to browse.</span>";}
+}
+
+
+// ---------- 2,500-question field assessment ----------
+const QUIZ_TOTAL=2500,QUIZ_COUNTS={field:1000,silhouette:0,photo:1500};
+const quizPlaces={
+"Urban & gardens":["apartment compound","city park garden","tree-lined residential road","school or university campus","quiet garden beside a busy road","large institutional grounds"],
+"Woodland":["wooded park edge","shaded grove","scrubby woodland trail","streamside vegetation","mature tree canopy","woodland clearing"],
+"Grassland & scrub":["dry scrub edge","grassy field margin","rocky scrub patch","fallow plot","thorny scrub","open grassland beside a road"],
+"Wetlands":["lake margin","shallow tank edge","marshy inlet","reed-lined shore","mudflat at a wetland","wet grassy margin"],
+"Open country":["dry field","open agricultural margin","fallow ground","rocky open patch","grassland track","open village-edge fields"],
+"Seasonal migrant":["Bengaluru lake during migration season","open winter field","park during the cooler months","wetland mudflat in the migration period","seasonal grassland","wintering habitat near a city lake"]
+};
+const quizTimes=["early morning","late morning","just before sunset","overcast afternoon","after light rain","around first light","near dusk","during a cool winter morning"];
+const quizModes=["feeding","moving between perches","scanning from a lookout","resting quietly","calling from cover","crossing open ground","foraging along the edge","flying between trees"];
+function quizSound(b){
+ const s=clues[b.common]||"";
+ if(/call|song|sing|voice|sound|whistl|mimic/i.test(s))return s.replace(/;.*$/,"");
+ return "a species-specific call heard from nearby cover";
+}
+function quizDecisive(b){
+ return clues[b.common]||"the strongest evidence is the combination of body shape, plumage pattern, behaviour and habitat; do not rely on habitat alone";
+}
+function deterministicOrder(arr,seed){
+ return arr.map((v,i)=>({v,k:(i*37+seed*101)%997})).sort((a,b)=>a.k-b.k).map(x=>x.v);
+}
+function buildAnswerSequence(){
+ const seq=[];
+ for(let pass=0;pass<5;pass++)seq.push(...deterministicOrder(birds,(pass+1)*17));
+ let i=0;
+ while(seq.length<QUIZ_TOTAL){
+  const b=birds[(i*41+11)%birds.length];
+  if(seq[seq.length-1]?.common!==b.common)seq.push(b);
+  i++;
+ }
+ for(let n=1;n<seq.length;n++){
+  if(seq[n].common===seq[n-1].common){
+   for(let j=n+1;j<seq.length;j++){
+    if(seq[j].common!==seq[n].common&&seq[j].common!==seq[n-1].common){[seq[n],seq[j]]=[seq[j],seq[n]];break;}
+   }
+  }
+ }
+ return seq;
+}
+const answerSequence=buildAnswerSequence();
+const quizTypes=answerSequence.map((_,i)=>i<1000?"field":"photo");
+function oneProminentFeature(b){
+ const clue=clues[b.common]||"";
+ let feature=(clue.split(/[;,]/)[0]||"").trim();
+ feature=feature.split(/\s+with\s+/i)[0].trim();
+ feature=feature.split(/\s+and\s+/i)[0].trim();
+ if(feature)return feature;
+ const familyFallback={
+  "Ardeidae":"the bill and leg colour, plus the bird's neck length",
+  "Accipitridae":"the wing and tail shape, with the strongest pale/dark pattern",
+  "Muscicapidae":"the face pattern and wing bars, plus the tail shape",
+  "Sturnidae":"the bill colour and bare eye skin, plus the head/body colour",
+  "Alcedinidae":"the bill size and colour, plus the contrast between the upperparts and belly",
+  "Scolopacidae":"the leg colour and bill shape, plus the white shoulder pattern",
+  "Charadriidae":"the face pattern and breast band, plus the leg colour",
+  "Anatidae":"the bill pattern and head shape, plus the flank pattern",
+  "Strigidae":"the eye colour and facial pattern, plus any ear tufts",
+  "Psittaculidae":"the tail length and head pattern, especially any neck collar or cheek patch",
+  "Columbidae":"the neck pattern and wing markings, plus the tail pattern",
+  "Alaudidae":"the crown and breast pattern, plus the tail shape",
+  "Motacillidae":"the eyebrow and streaking, plus the tail movement"
+ };
+ return familyFallback[b.family]||"the bird's face and bill pattern";
+}
+function questionScenario(b,i,type){
+ const place=(quizPlaces[b.habitat]||quizPlaces.Woodland)[i%6],
+       time=quizTimes[Math.floor(i/6)%quizTimes.length],
+       mode=quizModes[Math.floor(i/48)%quizModes.length],
+       v=i%12,
+       ease=i%10<4,
+       feature=oneProminentFeature(b),
+       pair=(hardPairs.find(p=>p.includes(b.common))||[]).find(x=>x!==b.common);
+
+ if(type==="field"){
+  const guided=[
+   "GUIDED: At a "+place+" in Bengaluru, you see a bird "+mode+". A helpful field mark is "+feature+". Which species is it?",
+   "GUIDED: During a "+time+" walk at a "+place+", a bird appears briefly. You notice the distinctive clue "+feature+". Which species best fits?",
+   "GUIDED: You are birding at a "+place+". The bird is "+mode+" and you notice "+feature+". Which species would you record?"
+  ];
+  const standard=[
+   "STANDARD: At a "+place+" in Bengaluru, you see a bird "+mode+". A useful clue is "+feature+". Confirm it with a second visible clue such as shape, plumage, bill, tail or behaviour. Which species is the best match?",
+   "STANDARD: During a "+time+" walk at a "+place+", a bird appears briefly. You notice "+feature+". Use that partly revealing clue, then check the bird's overall appearance before choosing. Which species best fits?",
+   "STANDARD: At a "+place+", you see a bird "+mode+". One field mark to notice is "+feature+". What species does that clue, combined with the bird's overall appearance, point to?",
+   "STANDARD: A bird is feeding or resting at a "+place+". You notice "+feature+". Confirm that clue with the bird's size, shape or behaviour. Which species is the best match?",
+   "STANDARD: You see a bird at a "+place+". A similar-looking species may occur in the same region, but you notice "+feature+". Which species would you choose?"
+  ];
+  return (ease?guided:standard)[v%(ease?guided.length:standard.length)];
+ }
+ const guided=[
+  "GUIDED: Look at the bird photograph. It was seen at a "+place+". One helpful field mark is "+feature+". Which species is shown?",
+  "GUIDED: Study the photograph from a "+place+" observation. Notice "+feature+". Which species is it?",
+  "GUIDED: Identify the bird in the photograph. A useful feature to notice is "+feature+". Which species is shown?"
+ ];
+ const standard=[
+  "STANDARD: Study the bird photograph from a "+place+" observation. A useful clue is "+feature+". Confirm it with the bird's overall shape and plumage. Which species is shown?",
+  "STANDARD: Look carefully at the photograph. The bird was seen at a "+place+". Notice "+feature+" and then check a second visual clue such as bill, tail or wing pattern. Which species is it?",
+  "STANDARD: Identify the bird in the photograph. One partly revealing field mark is "+feature+". Use that clue together with the bird's overall pattern. Which species is shown?",
+  "STANDARD: A field photographer captured this bird at a "+place+". Look for "+feature+". Then confirm the identification with a second field mark in the photograph.",
+  "STANDARD: Study the photograph from a "+time+" observation at a "+place+". The key clue to notice is "+feature+". Use the bird's appearance as the main evidence and habitat only as support. Which species is shown?"
+ ];
+ return (ease?guided:standard)[v%(ease?guided.length:standard.length)];
+}
+function buildQuestionBank(){
+ return answerSequence.map((b,i)=>{
+  const ease=i%10<4;
+  return {id:"q"+(i+1),type:quizTypes[i],answer:b.common,visual:b,prompt:questionScenario(b,i,quizTypes[i]),decisive:quizDecisive(b),level:ease?"guided":"standard",
+   hint:ease
+    ? (quizTypes[i]==="photo"?"Use the single helpful field mark given in the question, then confirm it with the bird's overall shape.":"Start with the single helpful field mark, then confirm it with the bird's overall appearance.")
+    : (quizTypes[i]==="photo"?"Use at least two visual clues from the photograph, such as overall shape plus plumage, bill or tail. Habitat is only supporting evidence.":"Use at least two clues before choosing: start with overall shape and then confirm with plumage, bill, tail or behaviour. Habitat alone is not enough.")
+  };
+ });
+}
+let quizQuestions=[],quizSection="all",quizIndex=0,quizScore=0,quizAnswered=false,quizBankReady=false;
+const quizSectionLabels={all:"All 2,500",field:"Field scenarios · 1,000",photo:"Photo identifications · 1,500"};
+function ensureQuizBank(){if(!quizBankReady){quizQuestions=buildQuestionBank();quizBankReady=true;}return quizQuestions;}
+function activeQuizQuestions(){const bank=ensureQuizBank();return quizSection==="all"?bank:bank.filter(q=>q.type===quizSection);}
+function getBird(name){return birds.find(b=>b.common===name)||birds[0];}
+function silhouetteSVG(b){
+ const family=b.family||"bird";
+ const seed=(b.id||1)%7;
+ const tail=70+seed*7, body=150+seed*4, wing=75+seed*3;
+ return '<svg viewBox="0 0 520 260" role="img" aria-label="Silhouette practice image"><rect x="0" y="0" width="520" height="260" fill="#dfe6df"/><ellipse cx="250" cy="138" rx="'+body+'" ry="62" fill="#27332d"/><circle cx="390" cy="112" r="34" fill="#27332d"/><polygon points="420,112 478,96 478,128" fill="#27332d"/><polygon points="150,125 '+(80+wing)+' 70 210,145" fill="#27332d"/><polygon points="245,188 225,235 238,235 258,190" fill="#27332d"/><polygon points="280,188 300,235 313,235 294,185" fill="#27332d"/><polygon points="125,135 45,'+(130+tail)+' 155,150" fill="#27332d"/><text x="18" y="28" fill="#445248" font-size="16">'+esc(family)+" • backlit outline"+'</text></svg>';
+}
+async function loadQuizPhoto(b){
+ const holder=document.querySelector("#quizPhoto"); if(!holder)return;
+ try{
+  const wp="https://en.wikipedia.org/api/rest_v1/page/summary/"+encodeURIComponent(b.scientific);
+  const j=await fetch(wp).then(r=>r.ok?r.json():null);
+  const img=j?.originalimage?.source||j?.thumbnail?.source;
+  if(img&&document.querySelector("#quizPhoto")===holder){
+   const im=document.createElement("img");im.alt=b.common+" ("+b.scientific+")";im.src=img;
+   im.onerror=()=>{holder.innerHTML='<span>Photo unavailable. Use the species details and choices.</span>';};
+   holder.innerHTML="";holder.appendChild(im);return;
+  }
+  holder.innerHTML='<span>Photo unavailable. Use the species details and choices.</span>';
+ }catch(e){holder.innerHTML='<span>Photo could not load. Use the species details and choices.</span>';}
+}
+
+function uniqueChoices(answer,count=4,seed=0){
+ const name=typeof answer==="string"?answer:answer.common,obj=getBird(name),pool=[],preferred=hardPairs.filter(p=>p.includes(name)).flat().filter(x=>x!==name);
+ for(const x of preferred)if(!pool.includes(x)&&birds.some(b=>b.common===x))pool.push(x);
+ const nearby=birds.filter(b=>b.common!==name&&(b.family===obj.family||b.habitat===obj.habitat));
+ for(const b of deterministicOrder(nearby,seed+13))if(!pool.includes(b.common))pool.push(b.common);
+ for(const b of deterministicOrder(birds,seed+29))if(!pool.includes(b.common)&&b.common!==name)pool.push(b.common);
+ return deterministicOrder([name,...pool.slice(0,count-1)],seed+7);
+}
+function renderSectionTabs(){
+ return '<div class="quizSections">'+Object.entries(quizSectionLabels).map(([k,v])=>'<button class="sectionTab '+(quizSection===k?"active":"")+'" data-section="'+k+'">'+v+'</button>').join("")+'</div>';
+}
+function renderQuiz(){
+ const qs=activeQuizQuestions();if(quizIndex>=qs.length)quizIndex=0;
+ const q=qs[quizIndex],card=document.querySelector("#quizCard");quizAnswered=false;
+ const globalNumber=quizQuestions.indexOf(q)+1;
+ card.innerHTML=renderSectionTabs()+'<div class="quizMeta"><span class="quizType">'+(q.type==="field"?"FIELD SCENARIO":q.type==="silhouette"?"SILHOUETTE + REGION":"PHOTO IDENTIFICATION")+'</span><span>Difficulty: '+(q.level==="guided"?"Guided":"Standard")+'</span><span>Question '+(quizIndex+1)+' of '+qs.length+'</span><span>Bank position '+globalNumber+' / '+QUIZ_TOTAL+'</span><span>Score '+quizScore+'</span></div><div class="quizPrompt">'+esc(q.prompt)+'</div>'+(q.type==="silhouette"?'<div class="quizVisual">'+silhouetteSVG(q.visual)+'</div>':q.type==="photo"?'<div class="quizVisual" id="quizPhoto"><span>Loading the exact taxon image…</span></div>':"")+'<div class="hintBox"><button id="showHint" class="hintBtn">Show hint</button><span id="hintText" class="quizHidden">'+esc(q.hint)+'</span></div><div class="choices">'+uniqueChoices(q.answer,4,globalNumber).map((x,i)=>'<button class="choice" data-i="'+i+'">'+esc(x)+'</button>').join("")+'</div><div id="quizExplain"></div><div class="quizActions"><button id="nextQ" class="secondary" disabled>'+(quizIndex===qs.length-1?"Finish section":"Next question →")+'</button><button id="quitQ" class="secondary">Back to course</button></div>';
+ document.querySelectorAll(".choice").forEach(btn=>btn.onclick=()=>answerQuiz(Number(btn.dataset.i)));
+ document.querySelector("#showHint").onclick=()=>{document.querySelector("#hintText").classList.remove("quizHidden");document.querySelector("#showHint").disabled=true;};
+ if(q.type==="photo")loadQuizPhoto(q.visual);
+ document.querySelector("#nextQ").onclick=()=>{if(!quizAnswered)return;if(quizIndex<qs.length-1){quizIndex++;renderQuiz();}else finishSection();};
+ document.querySelector("#quitQ").onclick=leavePractice;
+ document.querySelectorAll(".sectionTab").forEach(btn=>btn.onclick=()=>switchQuizSection(btn.dataset.section));
+}
+function switchQuizSection(section){quizSection=section;quizIndex=0;renderQuiz();}
+function answerQuiz(i){
+ if(quizAnswered)return;quizAnswered=true;const q=activeQuizQuestions()[quizIndex],chosen=document.querySelectorAll(".choice")[i].textContent,ok=chosen===q.answer;if(ok)quizScore++;
+ document.querySelectorAll(".choice").forEach((b,n)=>{if(b.textContent===q.answer)b.classList.add("correct");else if(n===i)b.classList.add("wrong");b.disabled=true;});
+ document.querySelector("#quizExplain").innerHTML='<div class="explain"><strong>'+(ok?"Correct.":"Not quite.")+'</strong> <strong>Answer:</strong> '+esc(q.answer)+'.<br><br><strong>Decisive clue:</strong> '+esc(q.decisive)+'.</div>';
+ document.querySelector("#nextQ").disabled=false;
+}
+function finishSection(){
+ document.querySelector("#quizCard").innerHTML=renderSectionTabs()+'<div class="quizMeta"><span class="quizType">SECTION COMPLETE</span></div><p class="quizScore">'+quizScore+' correct so far</p><p>You completed the '+esc(quizSectionLabels[quizSection])+' section. Use Reattempt to clear this attempt and start the quiz again with a fresh question order.</p><div class="quizActions"><button id="nextSection">Next section</button><button id="retryQuiz" class="secondary">Reattempt quiz</button><button id="backCourse" class="secondary">Back to course</button></div>';
+ document.querySelectorAll(".sectionTab").forEach(btn=>btn.onclick=()=>switchQuizSection(btn.dataset.section));
+ document.querySelector("#retryQuiz").onclick=()=>reattemptQuiz();
+ document.querySelector("#nextSection").onclick=()=>{const order=["all","field","silhouette","photo"],n=order[(order.indexOf(quizSection)+1)%order.length];switchQuizSection(n);};
+ document.querySelector("#backCourse").onclick=leavePractice;
+}
+function reattemptQuiz(){quizSection="all";quizIndex=0;quizScore=0;quizAnswered=false;quizBankReady=false;ensureQuizBank();renderQuiz();document.querySelector("#practice").scrollIntoView({behavior:"smooth"});}
+function openPracticeTab(){
+ const url=new URL(window.location.href);
+ url.searchParams.set("practice","1");
+ window.open(url.toString(),"_blank","noopener,noreferrer");
+}
+function leavePractice(){
+ if(window.opener){window.close();return;}
+ const url=new URL(window.location.href);url.searchParams.delete("practice");window.location.href=url.toString();
+}
+function startQuiz(reset=true){
+ ensureQuizBank();
+ if(reset){quizSection="all";quizIndex=0;quizScore=0;quizAnswered=false;}
+ document.querySelector("#practice").classList.remove("quizHidden");
+ renderQuiz();
+}
+document.querySelector("#practiceBtn").onclick=openPracticeTab;
+
+
+document.querySelector("#prev").onclick=()=>goToSlide(slide-1);
+document.querySelector("#next").onclick=()=>goToSlide(slide+1);
+document.addEventListener("keydown",e=>{
+ if(e.key==="ArrowRight")goToSlide(slide+1);
+ if(e.key==="ArrowLeft")goToSlide(slide-1);
+});
+try{
+ const practiceMode=new URLSearchParams(window.location.search).get("practice")==="1";
+ if(practiceMode){document.body.classList.add("practiceStandalone");startQuiz(true);}
+ else{render();warmPhotoCacheForSlide(slide);}
+}catch(e){
+ console.error("Course render failed:",e);
+ const practiceMode=new URLSearchParams(window.location.search).get("practice")==="1";
+ if(practiceMode){
+  document.body.classList.add("practiceStandalone");
+  const card=document.querySelector("#quizCard");
+  if(card)card.innerHTML="<div class=\"slide\"><h2>Practice questions could not load</h2><p>Please refresh this tab. The course itself is still available from the main tab.</p><p class=\"smallnote\">"+esc(e&&e.message?e.message:"Unknown error")+"</p></div>";
+ }else{
+  const target=document.querySelector("#lesson");
+  if(target)target.innerHTML="<div class=\"slide\"><h2>Course loading error</h2><p>The lesson engine encountered an error. Refresh the page to retry.</p></div>";
+ }
+}</script>
+</body></html>
